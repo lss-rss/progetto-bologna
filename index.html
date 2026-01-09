@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Villa Gandolfo — Bologna - Silvia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ROTATION OVERLAY FOR PORTRAIT MODE */
+        .rotate-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        
+        .rotate-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 30px;
+            animation: rotate-pulse 2s ease-in-out infinite;
+        }
+        
+        .rotate-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: #fff;
+        }
+        
+        .rotate-text {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 0 40px;
+        }
+        
+        @keyframes rotate-pulse {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: rotate(90deg) scale(1.1);
+                opacity: 1;
+            }
+        }
+        
+        /* Show overlay only on portrait mobile devices */
+        @media (max-width: 1024px) and (orientation: portrait) {
+            .rotate-overlay {
+                display: flex !important;
+            }
+            
+            .main-content {
+                display: none !important;
+            }
+        }
+        
+        /* Magazine Container */
+        .magazine-wrapper {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            padding: 50px;
+            gap: 50px;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Page - ALL SAME SIZE - HORIZONTAL FORMAT */
+        .page {
+            width: 1100px;
+            height: 750px;
+            background: #ffffff;
+            flex-shrink: 0;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* Page Footer */
+        .page-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+            color: #999;
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 96px;
+            font-weight: 300;
+            line-height: 0.95;
+            letter-spacing: -2px;
+        }
+        
+        h2 {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        h3 {
+            font-size: 42px;
+            font-weight: 300;
+            line-height: 1.1;
+        }
+        
+        h4 {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        p {
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        
+        /* PAGE 1: COVER */
+        .page-cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .cover-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .logo {
+            padding-top: 450px;
+            font-size: 95px;
+            letter-spacing: -4px;
+            font-weight: 200;
+            font-family: 'Libre Baskerville';
+        }
+        
+        .cover-img {
+            width: 650px;
+            height: 480px;
+            object-fit: cover;
+            padding-top: 40px;
+            padding-right: 40px;
+        }
+        
+        /* PAGE 2: INDEX */
+        .page-index h2 {
+            margin-bottom: 60px;
+            text-transform: none;
+            font-size: 40px;
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+        
+        .index-list {
+            list-style: none;
+            font-size: 40px;
+            line-height: 1.2;
+            padding-left: 700px;
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+        
+        .index-list li {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .index-number {
+            opacity: 1;
+            min-width: 40px;
+        }
+        
+        /* FULL IMAGE PAGE */
+        .page-full-img {
+            padding: 0;
+        }
+        
+        .page-full-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .img-label {
+            position: absolute;
+            top: 60px;
+            left: 60px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+        }
+        
+        /* TEXT THREE COLUMNS */
+        .page-text h2 {
+            margin-bottom: 50px;
+            font-size: 40px;
+            letter-spacing: -2px;
+            text-transform: none;
+            font-weight: 600;
+        }
+        
+        .text-three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 80px;
+        }
+        
+        .text-three-col p {
+            padding-top: 0px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            letter-spacing: -0.02em;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        
+        /* SPLIT TEXT + IMAGE */
+        .page-split {
+            display: flex;
+            padding: 0;
+        }
+        
+        .split-text {
+            width: 45%;
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .split-text h3 {
+            margin-bottom: 65px;
+            margin-top: 150px;
+            font-size: 11px;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            font-weight: 300;
+            font-family: "Inter", sans-serif;
+        }
+        
+        .split-text p {
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 300;
+            font-family: "Inter", sans-serif;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .split-img {
+            width: 55%;
+            height: 100%;
+        }
+        
+        .split-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* DOUBLE IMAGE */
+        .page-double {
+            padding: 0;
+            display: flex;
+            gap: 0;
+        }
+        
+        .double-img {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* IMAGE WITH TITLE OVERLAY */
+        .page-img-title {
+            padding: 0;
+            position: relative;
+        }
+        
+        .page-img-title img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+        }
+        
+        .title-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 72px;
+            font-weight: 300;
+            color: #fff;
+            text-align: center;
+        }
+        
+        /* GRID 2x2 */
+        .page-grid {
+            padding: 50px;
+        }
+        
+        .page-grid h2 {
+            margin-bottom: 45px;
+        }
+        
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 30px;
+            height: calc(100% - 110px);
+        }
+        
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .grid-item img {
+            width: 100%;
+            flex: 1;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        
+        .grid-item h4 {
+            margin-bottom: 8px;
+        }
+        
+        .grid-item p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+        
+        /* TEXT + IMAGE SIDE */
+        .page-text-img {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .text-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .text-section h2 {
+            margin-bottom: 30px;
+        }
+        
+        .text-section p {
+            margin-bottom: 15px;
+        }
+        
+        .side-img {
+            width: 420px;
+            height: calc(100% + 120px);
+            object-fit: cover;
+            margin: -60px -60px -60px 0;
+        }
+        
+        /* MATERIALS PAGE */
+        .page-materials {
+            padding: 50px;
+        }
+        
+        .page-materials h2 {
+            margin-bottom: 40px;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            height: calc(100% - 100px);
+        }
+        
+        .material-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .material-item img {
+            width: 100%;
+            flex: 1;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+        
+        .material-label {
+            text-transform: uppercase;
+            text-align: center;
+            font-family: "Inter", sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* TRIPLE IMAGE PAGE */
+        .page-triple {
+            padding: 0;
+            display: flex;
+            gap: 0;
+        }
+        
+        .triple-img {
+            width: 33.333%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* LARGE TITLE */
+        .page-large-title {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .large-title {
+            font-size: 80px;
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 40px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+        
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .dot {
+            width: 4px;
+            height: 4px;
+            background: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .dot.active {
+            background: #fff;
+            height: 24px;
+        }
+        
+        /* Page Counter */
+        .page-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            font-size: 11px;
+            letter-spacing: 1px;
+            z-index: 1000;
+        }
+
+        /* INDEX MENU */
+        .index-button {
+            position: fixed;
+            bottom: 40px;
+            right: 100px;
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            border: none;
+            border-radius: 0%;
+            cursor: pointer;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .index-button:hover {
+            transform: scale(1.1);
+        }
+
+        .index-button span {
+            width: 18px;
+            height: 2px;
+            background: #888;
+            transition: all 0.3s ease;
+        }
+
+        .index-button.active {
+            background: transparent;
+        }
+
+        .index-button.active span {
+            background: #fff;
+        }
+
+        .index-button.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(7px);
+        }
+
+        .index-button.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .index-button.active span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-7px);
+        }
+
+        .index-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            overflow-y: auto;
+            padding: 80px 40px;
+        }
+
+        .index-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .index-menu-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .index-menu-title {
+            font-size: 36px;
+            color: #fff;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .index-menu-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .index-menu-item {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .index-menu-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .index-menu-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .index-menu-number {
+            font-size: 11px;
+            opacity: 0.4;
+            min-width: 40px;
+        }
+
+        .index-menu-label {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: -0.3px;
+        }
+
+        .index-menu-page {
+            font-size: 10px;
+            opacity: 0.4;
+        }
+
+        /* RESPONSIVE SCALING FOR LANDSCAPE MOBILE/TABLET */
+        @media (max-width: 1024px) and (orientation: landscape) {
+            .page {
+                width: 85vw;
+                height: 75vh;
+                padding: 20px;
+            }
+            
+            .magazine-wrapper {
+                padding: 30px;
+                gap: 30px;
+            }
+            
+            .logo {
+                padding-top: 200px;
+                font-size: clamp(40px, 8vw, 70px);
+            }
+            
+            .cover-img {
+                width: clamp(250px, 45vw, 500px);
+                height: clamp(180px, 30vh, 350px);
+            }
+            
+            h1 {
+                font-size: clamp(40px, 7vw, 80px);
+            }
+            
+            h2 {
+                font-size: clamp(11px, 1.5vw, 14px);
+            }
+            
+            .page-text h2 {
+                font-size: clamp(24px, 4vw, 36px);
+            }
+            
+            .text-three-col {
+                gap: clamp(30px, 5vw, 60px);
+            }
+            
+            .text-three-col p {
+                font-size: clamp(10px, 1.4vw, 12px);
+            }
+            
+            .split-text h3 {
+                margin-top: clamp(50px, 12vh, 120px);
+                margin-bottom: clamp(25px, 5vh, 50px);
+                font-size: clamp(9px, 1.2vw, 11px);
+            }
+            
+            .split-text p {
+                font-size: clamp(12px, 1.8vw, 15px);
+            }
+            
+            .index-list {
+                font-size: clamp(20px, 3.5vw, 35px);
+                padding-left: clamp(300px, 45vw, 600px);
+            }
+            
+            .page-footer {
+                font-size: clamp(7px, 1vw, 9px);
+                left: 30px;
+                right: 30px;
+                bottom: 20px;
+            }
+            
+            .nav-dots {
+                right: 20px;
+            }
+            
+            .index-button {
+                right: 70px;
+                bottom: 30px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .page-counter {
+                bottom: 30px;
+                font-size: clamp(9px, 1.2vw, 11px);
+            }
+            
+            .materials-label {
+                font-size: clamp(9px, 1.2vw, 11px);
+            }
+            
+            .side-img {
+                width: clamp(200px, 35vw, 350px);
+            }
+        }
+
+        /* Extra small landscape devices */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .page {
+                width: 90vw;
+                height: 80vh;
+                padding: 15px;
+            }
+            
+            .magazine-wrapper {
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .text-three-col {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .index-menu-list {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        /* Tablet landscape adjustments */
+        @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+            .page {
+                width: 80vw;
+                height: 70vh;
+            }
+        }
+
+        /* Large desktop optimizations */
+        @media (min-width: 1920px) {
+            .page {
+                width: 1200px;
+                height: 850px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ROTATION OVERLAY -->
+    <div class="rotate-overlay">
+        <div class="rotate-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z"/>
+            </svg>
+        </div>
+        <div class="rotate-text">
+            Ruota il dispositivo in orizzontale<br>per una migliore esperienza
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- INDEX BUTTON -->
+        <button class="index-button" id="indexButton" aria-label="Apri menu indice">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- INDEX MENU -->
+        <div class="index-menu" id="indexMenu" role="dialog" aria-label="Menu di navigazione">
+            <div class="index-menu-content">
+                <h2 class="index-menu-title">Indice</h2>
+                <ul class="index-menu-list">
+                    <li class="index-menu-item" data-page="0">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">01</span>
+                            <span class="index-menu-label">Cover</span>
+                            <span class="index-menu-page">Pag. 01</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="1">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">02</span>
+                            <span class="index-menu-label">Descrizione Progetto</span>
+                            <span class="index-menu-page">Pag. 02</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="2">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">03</span>
+                            <span class="index-menu-label">Materiali e Colori I</span>
+                            <span class="index-menu-page">Pag. 03</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="3">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">04</span>
+                            <span class="index-menu-label">Materiali e Colori II</span>
+                            <span class="index-menu-page">Pag. 04</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="4">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">05</span>
+                            <span class="index-menu-label">Sala - Descrizione</span>
+                            <span class="index-menu-page">Pag. 05</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="5">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">06</span>
+                            <span class="index-menu-label">Sala - Libreria</span>
+                            <span class="index-menu-page">Pag. 06</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="6">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">07</span>
+                            <span class="index-menu-label">Sala - TV</span>
+                            <span class="index-menu-page">Pag. 07</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="7">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">08</span>
+                            <span class="index-menu-label">Sala - Dettagli</span>
+                            <span class="index-menu-page">Pag. 08</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="8">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">09</span>
+                            <span class="index-menu-label">Sala - Views</span>
+                            <span class="index-menu-page">Pag. 09</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="9">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">10</span>
+                            <span class="index-menu-label">Sala - Render</span>
+                            <span class="index-menu-page">Pag. 10</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="10">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">11</span>
+                            <span class="index-menu-label">Gipsoteca - Descrizione</span>
+                            <span class="index-menu-page">Pag. 11</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="11">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">12</span>
+                            <span class="index-menu-label">Gipsoteca - Triple View</span>
+                            <span class="index-menu-page">Pag. 12</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="12">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">13</span>
+                            <span class="index-menu-label">Gipsoteca - Sedie</span>
+                            <span class="index-menu-page">Pag. 13</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="13">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">14</span>
+                            <span class="index-menu-label">Gipsoteca - Full View</span>
+                            <span class="index-menu-page">Pag. 14</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="14">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">15</span>
+                            <span class="index-menu-label">Ingresso - Descrizione</span>
+                            <span class="index-menu-page">Pag. 15</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="15">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">16</span>
+                            <span class="index-menu-label">Ingresso - Raggi</span>
+                            <span class="index-menu-page">Pag. 16</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="16">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">17</span>
+                            <span class="index-menu-label">Ingresso - Affreschi</span>
+                            <span class="index-menu-page">Pag. 17</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="17">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">18</span>
+                            <span class="index-menu-label">Ingresso - Render</span>
+                            <span class="index-menu-page">Pag. 18</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="18">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">19</span>
+                            <span class="index-menu-label">Ingresso - Dettagli</span>
+                            <span class="index-menu-page">Pag. 19</span>
+                        </div>
+                    </li>
+                    <li class="index-menu-item" data-page="19">
+                        <div class="index-menu-link">
+                            <span class="index-menu-number">20</span>
+                            <span class="index-menu-label">Fine</span>
+                            <span class="index-menu-page">Pag. 20</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <nav class="nav-dots" aria-label="Navigazione pagine">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </nav>
+        
+        <div class="page-counter"><span class="current">01</span> / 20</div>
+        
+        <div class="magazine-wrapper">
+            <!-- PAGE 1: COVER -->
+            <div class="page page-cover">
+                <div class="cover-top">
+                    <div class="logo">Villa Gandolfo</div>
+                    <img class="cover-img" src="villa-schizzo.webp" alt="Villa Gandolfo">
+                </div>
+                <h1 class="cover-title"></h1>
+                <div class="page-footer">
+                    <span>Page 01</span>
+                    <span></span>
+                    <span>Bologna - Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 2: TEXT THREE COLUMNS -->
+            <div class="page page-text">
+                <h2></h2>
+                <div class="text-three-col">
+                    <div>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L'intervento si concentra sulla ridefinizione delle superfici e degli elementi d'arredo, lavorando per stratificazione e controllo materico, senza alterare l'impianto architettonico esistente.</p>
+                        <p>Nella sala living, le pareti decorate vengono trattate con patine antiche applicate a mano, costruite per velature successive. L'obiettivo non è uniformare, ma aumentare la profondità visiva, accentuare le discontinuità e rendere la superficie sensibile alla variazione della luce naturale nel corso della giornata. Il trattamento mantiene leggibile il disegno originario, intervenendo solo sul comportamento ottico e materico delle pareti.</p>
+                    </div>
+                    <div>
+                        <p>Lo stesso ambiente viene completato da un sistema di librerie, integrate come elementi architettonici più che come arredi mobili, e da un divano bifacciale modulare realizzato artigianalmente, concepito come volume centrale. Il divano organizza la stanza senza gerarchie frontali, permettendo una fruizione da entrambi i lati. Un tappeto definisce il perimetro dell'area.</p>
+                        <p>Nell'ingresso, l'intervento prevede la realizzazione di dipinti murali site-specific, progettati in relazione alle proporzioni dello spazio e al percorso. Le pitture non hanno funzione decorativa autonoma, ma costruiscono una sequenza visiva che accompagna il passaggio e introduce gradualmente agli ambienti principali.</p>
+                    </div>
+                    <div>
+                        <p>Nella sala stucchi, le superfici vengono trattate con patine antiche a basso spessore, studiate per enfatizzare rilievi e modanature senza compromettere la lettura plastica dello stucco. Il lavoro agisce per sottrazione e controllo dei contrasti, evitando effetti di uniformità o simulazione artificiale dell'antico.</p>
+                        <p>L'intero progetto si basa su un approccio non invasivo, dove materiali, colori e arredi sono pensati come strumenti di regolazione dello spazio, della luce e della percezione, più che come elementi espressivi autonomi.</p>
+                    </div>
+                </div>
+                <div class="page-footer">
+                    <span>Page 02</span>
+                    <span>Introduction</span>
+                   <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 3: MATERIALS GRID -->
+            <div class="page page-materials">
+                <h2>Materiali e Colori</h2>
+                <div class="materials-grid">
+                    <div class="material-item">
+                        <img src="fresco2.webp" alt="Dipinti Murali">
+                        <div class="material-label">Dipinti Murali</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="patine.webp" alt="Patine Antiche">
+                        <div class="material-label">Patine Antiche</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="insp.webp" alt="Dettagli in metallo">
+                        <div class="material-label">Dettagli in metallo</div>
+                    </div>
+                </div>
+                <div class="page-footer">
+                    <span>Page 03</span>
+                    <span>Materials</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 4: MATERIALS GRID -->
+            <div class="page page-materials">
+                <h2>Materiali e Colori</h2>
+                <div class="materials-grid">
+                    <div class="material-item">
+                        <img src="tappeto-moh.webp" alt="Tappeti">
+                        <div class="material-label">Tappeti</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="libreria-brozo.webp" alt="Metalli">
+                        <div class="material-label">Metalli</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="specchio-ecom.webp" alt="Specchi antichi">
+                        <div class="material-label">Specchi antichi</div>
+                    </div>
+                </div>
+                <div class="page-footer">
+                    <span>Page 04</span>
+                    <span>Materials</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 5: SPLIT TEXT + IMAGE -->
+            <div class="page page-split">
+                <div class="split-text">
+                    <h3>Sala<br></h3>
+                    <p>Nel rispetto delle decorazioni presenti, ritroviamo nelle pareti la loro storia, con velature leggere andiamo a tonalizzare i colori, per riscoprire l'anima, il vissuto e quindi la vita della villa nel tempo.  </p>
+                    <p>Mentre nelle pareti quello che cerchiamo è l'originalità e la storia della dimora, con l'arredo dobbiamo scrivere la storia di chi la abita, cercando eleganza, ricerca, funzionalità e contemporaneità. </p>
+                    <p>L'elemento protagonista, al centro della sala, è il divano. Modulare e bifacciale rende fruibile la stanza nella sua integrità. Le librerie e lo specchio costruiscono lo spazio orizzontale. Il mobile al centro nasconde una TV accessibile con un meccanismo motorizzato. </p>
+                </div>
+                <div class="split-img">
+                    <img src="specchio-div.webp" alt="Sala">
+                </div>
+                <div class="page-footer">
+                    <span>Page 05</span>
+                    <span>Sala</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 6: DOUBLE IMAGE -->
+            <div class="page page-double">
+                <img class="double-img" src="libreria-brozo.webp" alt="Libreria">
+                <img class="double-img" src="libre-rende.webp" alt="Render libreria">
+                <div class="page-footer">
+                    <span>Page 06</span>
+                    <span>Sala</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 7: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="sala-tv1.webp" alt="Sala TV">
+                <div class="img-label">Sala TV</div>
+                <div class="page-footer">
+                    <span>Page 07</span>
+                    <span>Photography</span>
+                   <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 8: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="dettaglio.webp" alt="Dettagli">
+                <div class="img-label">Dettagli</div>
+                <div class="page-footer">
+                    <span>Page 08</span>
+                    <span>Details</span>
+                   <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 9: DOUBLE IMAGE -->
+            <div class="page page-double">
+                <img class="double-img" src="sala-rend.webp" alt="Sala render">
+                <img class="double-img" src="specchio-div.webp" alt="Specchio">
+                <div class="page-footer">
+                    <span>Page 09</span>
+                    <span>Details & Views</span>
+                   <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 10: IMAGE WITH TITLE -->
+            <div class="page page-img-title">
+                <img src="sala-rend.webp" alt="Sala">
+                <h2 class="title-overlay"><br></h2>
+                <div class="page-footer">
+                    <span>Page 10</span>
+                    <span>Details</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 11: SPLIT TEXT + IMAGE -->
+            <div class="page page-split">
+                <div class="split-text">
+                    <h3>Gipsoteca<br></h3>
+                    <p>L'intervento è mirato a dare carattere e fascino alla Gipsoteca. Intervenendo con Patine Antiche sulle pareti.</p>
+                    <p>Per esaltare gli stucchi e dare contrasto, le patine sono pensate in un grigio caldo.</p>
+                    <p>Al centro della sala, sopra un tappeto marocchino, un tavolo senza tempo e delle sedute contemporanee che rompono con il contesto.</p>
+                </div>
+                <div class="split-img">
+                    <img src="gipso-mise.webp" alt="Gipsoteca">
+                </div>
+                <div class="page-footer">
+                    <span>Page 11</span>
+                    <span>Gipsoteca</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 12: TRIPLE IMAGE -->
+            <div class="page page-triple">
+                <img class="triple-img" src="stucco1.webp" alt="Stucchi">
+                <img class="triple-img" src="scena-gipso.webp" alt="Scena gipsoteca">
+                <img class="triple-img" src="soffitto.webp" alt="Soffitto">
+                <div class="page-footer">
+                    <span>Page 12</span>
+                    <span>Multiple Views</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 13: DOUBLE IMAGE -->
+            <div class="page page-double">
+                <img class="double-img" src="sedie.webp" alt="Sedie">
+                <img class="double-img" src="gipsoteca-sedie.webp" alt="Gipsoteca sedie">
+                <div class="page-footer">
+                    <span>Page 13</span>
+                    <span>Gipsoteca</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 14: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="gipsoteca2.webp" alt="Gipsoteca vista completa">
+                <div class="img-label">Gipsoteca</div>
+                <div class="page-footer">
+                    <span>Page 14</span>
+                    <span>Photography</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 15: SPLIT TEXT + IMAGE -->
+           <div class="page page-split">
+                <div class="split-text">
+                    <h3>Ingresso<br></h3>
+                    <p>L'ingresso rappresenta il primo contatto con la dimora, uno spazio di transizione che introduce gradualmente agli ambienti principali attraverso una sequenza visiva accuratamente studiata.</p>
+                    <p>I dipinti murali site-specific sono progettati in relazione alle proporzioni dello spazio e al percorso, costruendo un racconto che accompagna il visitatore.</p>
+                    <p>Le pitture non hanno funzione decorativa autonoma, ma dialogano con l'architettura esistente per creare un'esperienza immersiva e coinvolgente.</p>
+                </div>
+                <div class="split-img">
+                    <img src="raggi.webp" alt="Ingresso raggi">
+                </div>
+                <div class="page-footer">
+                    <span>Page 15</span>
+                    <span>Entrance</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+             <!-- PAGE 16: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="ingresso-sx.webp" alt="Ingresso laterale">
+                <div class="img-label">Ingresso</div>
+                <div class="page-footer">
+                    <span>Page 16</span>
+                    <span>Photography</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 17: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="ingresso-affreschi.webp" alt="Ingresso affreschi">
+                <div class="img-label">Affreschi</div>
+                <div class="page-footer">
+                    <span>Page 17</span>
+                    <span>Photography</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+             <!-- PAGE 18: FULL IMAGE -->
+            <div class="page page-full-img">
+                <img src="ingresso-render.webp" alt="Ingresso render">
+                <div class="img-label">Render</div>
+                <div class="page-footer">
+                    <span>Page 18</span>
+                    <span>Photography</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+
+            <!-- PAGE 19: MATERIALS GRID -->
+            <div class="page page-materials">
+                <h2></h2>
+                <div class="materials-grid">
+                    <div class="material-item">
+                        <img src="raggi.webp" alt="Dipinti murali">
+                        <div class="material-label">Dipinti Murali</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="ingresso-sx.webp" alt="Stagioni">
+                        <div class="material-label">Stagioni</div>
+                    </div>
+                    <div class="material-item">
+                        <img src="giardino-segreto.webp" alt="Dettagli">
+                        <div class="material-label">Dettagli</div>
+                    </div>
+                </div>
+                <div class="page-footer">
+                    <span>Page 19</span>
+                    <span>Details</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+            
+            <!-- PAGE 20: LARGE TITLE -->
+            <div class="page page-large-title">
+                <h1 class="large-title"><br></h1>
+                <p class="subtitle"></p>
+                <div class="page-footer">
+                    <span>Page 20</span>
+                    <span>End</span>
+                    <span>Bologna | Silvia</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wrapper = document.querySelector('.magazine-wrapper');
+        const dots = document.querySelectorAll('.dot');
+        const currentNum = document.querySelector('.current');
+        const indexButton = document.getElementById('indexButton');
+        const indexMenu = document.getElementById('indexMenu');
+        const indexMenuItems = document.querySelectorAll('.index-menu-item');
+        
+        let current = 0;
+        let totalPages = 20;
+        let isAnimating = false;
+        
+        // Calculate page width dynamically based on screen size
+        function getPageWidth() {
+            const page = document.querySelector('.page');
+            if (page) {
+                const width = parseFloat(window.getComputedStyle(page).width);
+                const gap = parseFloat(window.getComputedStyle(wrapper).gap);
+                return width + gap;
+            }
+            return 1150;
+        }
+        
+        function goToPage(index) {
+            if (isAnimating || index < 0 || index >= totalPages) return;
+            
+            isAnimating = true;
+            current = index;
+            const pageWidth = getPageWidth();
+            wrapper.style.transform = `translateX(-${current * pageWidth}px)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+            
+            currentNum.textContent = String(current + 1).padStart(2, '0');
+            
+            setTimeout(() => {
+                isAnimating = false;
+            }, 800);
+        }
+        
+        // Index Menu Toggle
+        indexButton.addEventListener('click', () => {
+            indexButton.classList.toggle('active');
+            indexMenu.classList.toggle('active');
+        });
+
+        // Index Menu Items Click
+        indexMenuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const pageIndex = parseInt(item.getAttribute('data-page'));
+                goToPage(pageIndex);
+                indexButton.classList.remove('active');
+                indexMenu.classList.remove('active');
+            });
+        });
+
+        // Close menu on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && indexMenu.classList.contains('active')) {
+                indexButton.classList.remove('active');
+                indexMenu.classList.remove('active');
+            }
+        });
+        
+        // Wheel scroll
+        let scrollTimeout;
+        document.addEventListener('wheel', (e) => {
+            if (indexMenu.classList.contains('active')) return;
+            e.preventDefault();
+            clearTimeout(scrollTimeout);
+            
+            scrollTimeout = setTimeout(() => {
+                if (e.deltaY > 0) {
+                    goToPage(current + 1);
+                } else {
+                    goToPage(current - 1);
+                }
+            }, 50);
+        }, { passive: false });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (indexMenu.classList.contains('active')) return;
+            
+            if (e.key === 'ArrowRight') goToPage(current + 1);
+            if (e.key === 'ArrowLeft') goToPage(current - 1);
+            if (e.key === 'Home') goToPage(0);
+            if (e.key === 'End') goToPage(totalPages - 1);
+        });
+        
+        // Dots navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToPage(index));
+        });
+        
+        // Touch navigation
+        let touchStartX = 0;
+        let touchStartY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            if (indexMenu.classList.contains('active')) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        document.addEventListener('touchend', (e) => {
+            if (indexMenu.classList.contains('active')) return;
+            
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+            
+            // Only horizontal swipe
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    goToPage(current + 1);
+                } else {
+                    goToPage(current - 1);
+                }
+            }
+        }, { passive: true });
+        
+        // Recalculate on resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                goToPage(current);
+            }, 250);
+        });
+    </script>
+</body>
+</html>
