@@ -2,7 +2,10 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Villa Gandolfo — Bologna - Silvia</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap');
@@ -20,6 +23,49 @@
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            /* Use dynamic viewport height for mobile */
+            height: 100dvh;
+            width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Fullscreen button for mobile */
+        .fullscreen-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .fullscreen-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .fullscreen-button svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        
+        /* Show fullscreen button only on mobile landscape */
+        @media (max-width: 1024px) and (orientation: landscape) {
+            .fullscreen-button {
+                display: flex;
+            }
         }
         
         /* ROTATION OVERLAY FOR PORTRAIT MODE */
@@ -28,7 +74,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
+            height: 100dvh;
             background: #000;
             z-index: 9999;
             display: none;
@@ -84,7 +130,7 @@
         /* Magazine Container */
         .magazine-wrapper {
             display: flex;
-            height: 100vh;
+            height: 100dvh;
             align-items: center;
             padding: 50px;
             gap: 50px;
@@ -567,7 +613,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100vh;
+            height: 100dvh;
             background: rgba(0, 0, 0, 0.95);
             z-index: 1500;
             display: flex;
@@ -648,7 +694,7 @@
         @media (max-width: 1024px) and (orientation: landscape) {
             .page {
                 width: 85vw;
-                height: 75vh;
+                height: 75dvh;
                 padding: 20px;
             }
             
@@ -664,7 +710,7 @@
             
             .cover-img {
                 width: clamp(250px, 45vw, 500px);
-                height: clamp(180px, 30vh, 350px);
+                height: clamp(180px, 30dvh, 350px);
             }
             
             h1 {
@@ -738,7 +784,7 @@
         @media (max-width: 768px) and (orientation: landscape) {
             .page {
                 width: 90vw;
-                height: 80vh;
+                height: 80dvh;
                 padding: 15px;
             }
             
@@ -762,7 +808,7 @@
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
             .page {
                 width: 80vw;
-                height: 70vh;
+                height: 70dvh;
             }
         }
 
@@ -790,6 +836,13 @@
 
     <!-- MAIN CONTENT -->
     <div class="main-content">
+        <!-- FULLSCREEN BUTTON -->
+        <button class="fullscreen-button" id="fullscreenButton" aria-label="Modalità schermo intero">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+            </svg>
+        </button>
+
         <!-- INDEX BUTTON -->
         <button class="index-button" id="indexButton" aria-label="Apri menu indice">
             <span></span>
@@ -1278,10 +1331,98 @@
         const indexButton = document.getElementById('indexButton');
         const indexMenu = document.getElementById('indexMenu');
         const indexMenuItems = document.querySelectorAll('.index-menu-item');
+        const fullscreenButton = document.getElementById('fullscreenButton');
         
         let current = 0;
         let totalPages = 20;
         let isAnimating = false;
+        
+        // FULLSCREEN FUNCTIONALITY
+        function toggleFullscreen() {
+            if (!document.fullscreenElement && 
+                !document.webkitFullscreenElement && 
+                !document.mozFullScreenElement) {
+                // Enter fullscreen
+                const elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.mozRequestFullScreen) {
+                    elem.mozRequestFullScreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                // Exit fullscreen
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+        
+        // Update fullscreen button icon
+        function updateFullscreenButton() {
+            const isFullscreen = document.fullscreenElement || 
+                                document.webkitFullscreenElement || 
+                                document.mozFullScreenElement;
+            
+            if (isFullscreen) {
+                fullscreenButton.innerHTML = `
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+                    </svg>
+                `;
+            } else {
+                fullscreenButton.innerHTML = `
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                    </svg>
+                `;
+            }
+        }
+        
+        // Fullscreen button event
+        if (fullscreenButton) {
+            fullscreenButton.addEventListener('click', toggleFullscreen);
+            
+            // Listen for fullscreen changes
+            document.addEventListener('fullscreenchange', updateFullscreenButton);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+            document.addEventListener('mozfullscreenchange', updateFullscreenButton);
+        }
+        
+        // AUTO-SCROLL TO HIDE ADDRESS BAR ON MOBILE
+        function hideAddressBar() {
+            if (window.innerHeight < window.outerHeight) {
+                window.scrollTo(0, 1);
+            }
+        }
+        
+        // Try to hide address bar on load and orientation change
+        window.addEventListener('load', () => {
+            setTimeout(hideAddressBar, 100);
+            setTimeout(hideAddressBar, 500);
+            setTimeout(hideAddressBar, 1000);
+        });
+        
+        window.addEventListener('orientationchange', () => {
+            setTimeout(hideAddressBar, 100);
+            setTimeout(hideAddressBar, 500);
+        });
+        
+        // Prevent scroll bounce on iOS
+        document.addEventListener('touchmove', (e) => {
+            if (e.target === document.body) {
+                e.preventDefault();
+            }
+        }, { passive: false });
         
         // Calculate page width dynamically based on screen size
         function getPageWidth() {
